@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rishi-r-portfolio.vercel.app/sitemap.xml
+Sitemap: https://rishi-r-portfolio-iota.vercel.app/sitemap.xml
