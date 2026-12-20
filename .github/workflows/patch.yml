@@ -1,0 +1,28 @@
+name: Apply script fix
+on: [push]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix top variable name and remove this workflow
+        run: |
+          python3 - <<'EOF'
+p = "index.html.html"
+s = open(p, encoding="utf-8").read()
+s = s.replace("bar=$('#bar'),top=$('#top');", "bar=$('#bar'),topBtn=$('#top');")
+s = s.replace("y>40);top.classList.toggle('v',y>600);", "y>40);topBtn.classList.toggle('v',y>600);")
+s = s.replace("top.onclick=()=>scrollTo", "topBtn.onclick=()=>scrollTo")
+open(p, "w", encoding="utf-8").write(s)
+print("topBtn count", s.count("topBtn"))
+assert s.count("topBtn") == 3
+EOF
+          git rm -q .github/workflows/patch.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html.html
+          git commit -m "Fix script error that stopped chips and counters from loading"
+          git push
