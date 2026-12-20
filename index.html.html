@@ -257,17 +257,17 @@ const ph=['Learning Today','Innovating Tomorrow','Engineering the Future'];let p
  if(del&&ci===0){del=false;pi=(pi+1)%ph.length}
  ci+=del?-1:1;setTimeout(t,del?40:85)})();
 // nav
-const nav=$('#nav'),links=$('#links'),bar=$('#bar'),top=$('#top');
+const nav=$('#nav'),links=$('#links'),bar=$('#bar'),topBtn=$('#top');
 $('#burger').onclick=()=>links.classList.toggle('o');
 $$('a',links).forEach(a=>a.onclick=()=>links.classList.remove('o'));
 const secs=$$('section[id]');
 addEventListener('scroll',()=>{
  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
- bar.style.width=(y/h*100)+'%';nav.classList.toggle('s',y>40);top.classList.toggle('v',y>600);
+ bar.style.width=(y/h*100)+'%';nav.classList.toggle('s',y>40);topBtn.classList.toggle('v',y>600);
  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-200)cur=s.id});
  $$('a',links).forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
 },{passive:true});
-top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // cursor glow
 addEventListener('mousemove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
 // reveal + counters
