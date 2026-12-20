@@ -1,0 +1,25 @@
+name: Update site URL
+
+on:
+  push:
+    paths:
+      - "update_url.py"
+      - ".github/workflows/apply.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update URLs, remove helpers, commit
+        run: |
+          python3 update_url.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f update_url.py .github/workflows/apply.yml
+          git add -A
+          git commit -m "Point canonical, sitemap and robots to new page"
+          git push
